@@ -1,2 +1,21 @@
 # Dynamic-Population-Model
 A tool that models demographic changes over time for different countries and regions. 
+
+## Project Description
+
+The program uses demographic factors such as birth rates, death rates, immigration, and emigration to model population changes over time. Both individual countries and broader geographic regions can be analyzed. The program will allow you to see both past data and the projected future data, from 1950 to 2100. 
+
+In the times we live in, many countries are going through major, historical demographic changes, especially Western ones. This model is useful because it will allow people to see the extent of all of these changes, as well as the factors causing them. The model will also allow users to run hypothetical scenarios using different inputs.
+
+## Features
+
+- **Country Selection:** Select individual countries, such as the United Kingdom, Germany, or France, to simulate population changes.
+- **Region Selection:** Model population trends across larger regions, such as Europe, Asia, or North America.
+- **Custom Population Input:** Enter a starting population and demographic rates.
+- **Adjustable Demographic Variables:** Modify birth rates, death rates, immigration, and emigration to create different scenarios.
+- **Population Projections:** Calculate population growth or decline over a selected number of years.
+- **Scenario Comparison:** Compare population projections between countries, regions, or different demographic conditions.
+- **Data Visualization:** Generate graphs displaying population changes over time.
+- **Save and Load Simulations:** Store previous simulations and retrieve them later.
+- **Input Validation:** Handle invalid inputs.
+
