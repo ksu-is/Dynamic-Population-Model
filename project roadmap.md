@@ -4,13 +4,11 @@
 - [ ] Separate data processing, population modeling, interface, and visualization components
 - [ ] Set up a checklist where users can select different demographic indicators 
 - [ ] Create a dashboard style interface to display the selected demographic indicators with both graphs and numeric stats
-- [ ] Work on layout and navigation
 - [ ] Store data using CSV files
 - [ ] Display total population data for the given date range on a continuous line graph
 - [ ] Add an interactive slider that lets users select the year on the line graph
-- [ ] Add historical data, future projections, and a custom simulation option
 - [ ] Add country and geographic region selection menus
-- [ ] Create a menu that lets users pick different population projection sources
+- [ ] Create a menu that lets users pick different sources for future population projections (UN, US Census Bureau, Wittgenstein Centre, etc.)
 - [ ] Allow users to select the starting and ending year
 - [ ] Add controls for selecting different statistic and comparison options
 - [ ] Allow users to reset simulation parameters
