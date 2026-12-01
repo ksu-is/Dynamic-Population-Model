@@ -23,8 +23,6 @@ This model covers 38 countries across eight geographic regions.
 | Sub-Saharan Africa | Nigeria, South Africa |
 | Oceania | Australia, New Zealand |
 
-The availability of specific demographic indicators, historical statistics, and future projections may vary by country.
-
 
 ## Features
 
