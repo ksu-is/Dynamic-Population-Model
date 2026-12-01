@@ -5,7 +5,7 @@ A tool that models demographic changes over time for different countries and reg
 
 The program uses demographic factors such as birth rates, death rates, immigration, and emigration to model population changes over time. Both individual countries and broader geographic regions are able to be analyzed. The program will allow you to see both past data and the projected future data, from 1950 to 2100. 
 
-In the times we live in, many countries are going through major demographic changes, especially Western ones. Decling fertility rates seem to be an unavoidable part of modern societies. This model is useful because it will allow people to see the extent of all of these changes, as well as the factors causing them. The model will also allow users to run hypothetical scenarios using different inputs.
+In the times we live in, many countries are going through major demographic changes, especially Western ones. Declining fertility rates seem to be an unavoidable part of modern societies. Traveling long distances is now easier than it ever was before. Because of factors like these, we are in an time of unprecedented global movement and migration. This model is useful because it will allow people to see the extent of all of these changes. The model will also allow users to run hypothetical scenarios using different inputs.
 
 ## Features
 
