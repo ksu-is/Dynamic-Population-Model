@@ -7,6 +7,25 @@ The program uses demographic factors such as birth rates, death rates, immigrati
 
 In the times we live in, many countries are going through major demographic changes, especially Western ones. Declining fertility rates seem to be an unavoidable part of modern societies. Traveling long distances is now easier than it ever was before. Because of factors like these, we are in an time of unprecedented global movement and migration. This model is useful because it will allow people to see the extent of all of these changes. The model will also allow users to run hypothetical scenarios using different inputs.
 
+
+## Supported Countries
+
+This model covers 38 countries across eight geographic regions.
+
+| Region | Countries |
+|---|---|
+| North America | United States, Canada, Mexico |
+| Europe | United Kingdom, Ireland, France, Germany, Spain, Portugal, Belgium, Netherlands, Switzerland, Italy, Russia, Poland, Czechia, Sweden, Norway, Denmark, Finland, Iceland |
+| East Asia | Japan, China, South Korea |
+| Southeast Asia | Singapore, Thailand |
+| South Asia | India |
+| Middle East and North Africa | Saudi Arabia, UAE, Qatar, Iran, Egypt, Turkey, Israel |
+| Sub-Saharan Africa | Nigeria, South Africa |
+| Oceania | Australia, New Zealand |
+
+The availability of specific demographic indicators, historical statistics, and future projections may vary by country.
+
+
 ## Features
 
 - **Country Selection:** Select individual countries, such as the United Kingdom, Germany, or France, to simulate population changes.
