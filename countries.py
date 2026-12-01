@@ -7,7 +7,7 @@ countries = {
         "United Kingdom", "Ireland", "France",
         "Germany", "Spain", "Portugal", "Belgium",
         "Netherlands", "Switzerland", "Italy",
-        "Russia", "Poland", "Czechia", "Sweden",
+        "Russia", "Poland", "Hungary", "Sweden",
         "Norway", "Denmark", "Finland", "Iceland"
     ],
 
