@@ -15,7 +15,7 @@ This model covers 38 countries across eight geographic regions.
 | Region | Countries |
 |---|---|
 | North America | United States, Canada, Mexico |
-| Europe | United Kingdom, Ireland, France, Germany, Spain, Portugal, Belgium, Netherlands, Switzerland, Italy, Russia, Poland, Czechia, Sweden, Norway, Denmark, Finland, Iceland |
+| Europe | United Kingdom, Ireland, France, Germany, Spain, Portugal, Belgium, Netherlands, Switzerland, Italy, Russia, Poland, Hungary, Sweden, Norway, Denmark, Finland, Iceland |
 | East Asia | Japan, China, South Korea |
 | Southeast Asia | Singapore, Thailand |
 | South Asia | India |
