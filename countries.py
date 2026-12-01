@@ -1,6 +1,3 @@
-
-# Supported countries by geographic region
-
 countries = {
     "North America": [
         "United States", "Canada", "Mexico"
