@@ -1,7 +1,6 @@
 # Project Roadmap
 
 ## Design, User Interface, and Customization
-- [ ] Set up a modular Python application structure
 - [ ] Separate data processing, population modeling, interface, and visualization components
 - [ ] Set up a checklist where users can select different demographic indicators 
 - [ ] Create a dashboard style interface to display the selected demographic indicators with both graphs and numeric stats
