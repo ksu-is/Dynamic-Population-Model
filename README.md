@@ -10,15 +10,13 @@ In the times we live in, many countries are going through major demographic chan
 
 ## Supported Countries
 
-This model covers 38 countries across eight geographic regions.
+This model covers 38 countries across six geographic regions.
 
 | Region | Countries |
 |---|---|
 | North America | United States, Canada, Mexico |
 | Europe | United Kingdom, Ireland, France, Germany, Spain, Portugal, Belgium, Netherlands, Switzerland, Italy, Russia, Poland, Hungary, Sweden, Norway, Denmark, Finland, Iceland |
-| East Asia | Japan, China, South Korea |
-| Southeast Asia | Singapore, Thailand |
-| South Asia | India |
+| Asia | Japan, China, South Korea, Singapore, Thailand, India |
 | Middle East and North Africa | Saudi Arabia, UAE, Qatar, Iran, Egypt, Turkey, Israel |
 | Sub-Saharan Africa | Nigeria, South Africa |
 | Oceania | Australia, New Zealand |
