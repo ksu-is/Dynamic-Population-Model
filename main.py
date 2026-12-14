@@ -33,6 +33,8 @@ def load_data():
     )
 
 un_data = load_data()
+ethnicity_df = pd.read_csv(Path(__file__).parent / "uk_ethnicity.csv")
+quantmig_df = pd.read_csv(Path(__file__).parent / "quantmig.csv")
 
 # Standardize country identifiers
 country_codes = {
@@ -192,14 +194,42 @@ st.caption("Source: UN World Population Prospects 2024")
 # Ethnic composition dashboard
 st.header("Ethnic and Migration Background")
 
+if country != "United Kingdom":
+    for _, row in quantmig_df.iterrows():
+        if row["country"] == country and row["year"] > 2021:
+            foreign = float(row["value"])
+            ethnic_data.setdefault(country, {})[int(row["year"])] = {
+                "Native-born": 100 - foreign,
+                "Foreign-born": foreign
+            }
 if country in ethnic_data:
-
+    if country == "United Kingdom":
+        for year, group in ethnicity_df.groupby("Year"):
+            if year > 2021:
+                ethnic_data[country][int(year)] = (
+                    group.set_index("Ethnicity")["Population"]
+                    / group["Population"].sum() * 100
+                ).to_dict()
     ethnic_year = st.selectbox(
         "Select ethnic data year",
         sorted(ethnic_data[country].keys())
     )
 
     composition = ethnic_data[country][ethnic_year]
+    if country == "United Kingdom" and ethnic_year > 2021:
+        st.caption(
+            "Source: University of Leeds (ETHPOP). "
+            "Projections based on the 2011 census. "
+            "Does not account for more recent demographic changes."
+        )
+
+    elif country != "United Kingdom" and ethnic_year > 2021:
+        if "Foreign-born" in composition:
+            st.caption(
+                "Source: QuantMig (2023), baseline migration scenario. "
+                "Population by birthplace, not ethnicity."
+            )
+     
 
     ethnic_df = pd.DataFrame({
         "Group": list(composition.keys()),
@@ -262,7 +292,8 @@ death_rate = st.slider(
 )
 
 migration = st.number_input(
-    "Annual net migration", value=0
+    "Annual net migration", value=0,
+    step=1000
 )
 
 years = st.slider("Simulation years", 1, 100, 50)
@@ -297,6 +328,11 @@ st.plotly_chart(
 )
 
 st.caption(
+    "Hypothetical simulation using constant demographic "
+    "rates. Not an official UN projection."
+)
+
+
     "Hypothetical simulation using constant demographic "
     "rates. Not an official UN projection."
 )
