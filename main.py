@@ -3,6 +3,12 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 from countries import countries
+import importlib
+import ethnicity
+
+importlib.reload(ethnicity)
+
+from ethnicity import ethnic_data, ethnic_sources
 
 # Dashboard configuration
 st.set_page_config(
@@ -45,6 +51,7 @@ country_codes = {
     "Italy": "ITA",
     "Russia": "RUS",
     "Poland": "POL",
+    "Czechia": "CZE",
     "Hungary": "HUN",
     "Sweden": "SWE",
     "Norway": "NOR",
@@ -181,3 +188,115 @@ for name, details in indicators.items():
 
 # Data source
 st.caption("Source: UN World Population Prospects 2024")
+
+# Ethnic composition dashboard
+st.header("Ethnic and Migration Background")
+
+if country in ethnic_data:
+
+    ethnic_year = st.selectbox(
+        "Select ethnic data year",
+        sorted(ethnic_data[country].keys())
+    )
+
+    composition = ethnic_data[country][ethnic_year]
+
+    ethnic_df = pd.DataFrame({
+        "Group": list(composition.keys()),
+        "Percentage": list(composition.values())
+    })
+
+    pie = px.pie(
+        ethnic_df,
+        names="Group",
+        values="Percentage",
+        title=f"{country}: {ethnic_year}",
+        hole=0.3
+    )
+
+    st.plotly_chart(pie)
+
+    # Ethnic composition over time
+    records = []
+
+    for year, groups in ethnic_data[country].items():
+        for group, percentage in groups.items():
+            records.append({
+                "Year": year,
+                "Group": group,
+                "Percentage": percentage
+            })
+
+    trend_df = pd.DataFrame(records)
+
+    ethnic_line = px.line(
+        trend_df,
+        x="Year",
+        y="Percentage",
+        color="Group",
+        markers=True,
+        title="Ethnic Composition Over Time"
+    )
+
+    st.plotly_chart(ethnic_line)
+
+    st.caption(ethnic_sources[country])
+
+    st.caption(
+        "Lines connect available data points. "
+        "Intermediate years are not measured values."
+    )
+
+else:
+    st.info("Ethnic data unavailable for this country.")
+
+# Custom population simulation
+st.header("Custom Population Simulation")
+
+birth_rate = st.slider(
+    "Birth rate per 1,000", 0.0, 60.0, 12.0
+)
+
+death_rate = st.slider(
+    "Death rate per 1,000", 0.0, 60.0, 10.0
+)
+
+migration = st.number_input(
+    "Annual net migration", value=0
+)
+
+years = st.slider("Simulation years", 1, 100, 50)
+
+population = float(year_data["Population"])
+results = [population]
+
+for i in range(years):
+    population = max(
+        0,
+        population
+        + population * (birth_rate - death_rate) / 1000
+        + migration
+    )
+    results.append(population)
+
+simulation = pd.DataFrame({
+    "Year": range(
+        int(selected_year),
+        int(selected_year) + years + 1
+    ),
+    "Population": results
+})
+
+st.plotly_chart(
+    px.line(
+        simulation,
+        x="Year",
+        y="Population",
+        title=f"Custom Projection: {country}"
+    )
+)
+
+st.caption(
+    "Hypothetical simulation using constant demographic "
+    "rates. Not an official UN projection."
+)
